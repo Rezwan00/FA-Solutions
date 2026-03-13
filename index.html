@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Rezwan Qaderi — FA Solutions Application</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=DM+Mono:wght@300;400;500&family=Outfit:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ivory: #f7f4ee;
+        --ivory2: #ede9df;
+        --ivory3: #e4dfd3;
+        --white: #fdfcf9;
+        --navy: #0d1b2a;
+        --navy2: #1a2f45;
+        --navy3: #243b55;
+        --gold: #b8860b;
+        --gold2: #c9972a;
+        --gold3: #e8b84b;
+        --gold-dim: rgba(184, 134, 11, 0.08);
+        --gold-line: rgba(184, 134, 11, 0.2);
+        --text: #1a2530;
+        --mid: #3d4f5c;
+        --grey: #6b7a8d;
+        --grey2: #9baab8;
+        --border: #d8d0c0;
+        --border2: #c8bfa8;
+      }
+
+      *,
+      *::before,
+      *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        background: var(--ivory);
+        color: var(--text);
+        font-family: "Outfit", sans-serif;
+        font-weight: 300;
+        line-height: 1.6;
+        overflow-x: hidden;
+        cursor: none;
+      }
+
+      /* ── GRAIN ── */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+        pointer-events: none;
+        z-index: 997;
+        opacity: 0.7;
+      }
+
+      /* ── CURSOR ── */
+      .cur {
+        width: 9px;
+        height: 9px;
+        background: var(--gold);
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9999;
+      }
+      .cur-ring {
+        width: 34px;
+        height: 34px;
+        border: 1.5px solid rgba(184, 134, 11, 0.45);
+        border-radius: 50%;
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 9998;
+        transition: width 0.2s, height 0.2s;
+      }
+
+      /* ── NAV ── */
+      nav {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 100;
+        padding: 1.2rem 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(247, 244, 238, 0.93);
+        backdrop-filter: blur(16px);
+        border-bottom: 1px solid var(--border);
+      }
+      .nav-logo {
+        font-family: "Libre Baskerville", serif;
+        font-size: 1rem;
+        color: var(--navy);
+        text-decoration: none;
+        letter-spacing: 0.02em;
+      }
+      .nav-logo em {
+        font-style: italic;
+        color: var(--gold2);
+      }
+      .nav-links {
+        display: flex;
+        gap: 2.5rem;
+        list-style: none;
+      }
+      .nav-links a {
+        font-family: "DM Mono", monospace;
+        font-size: 0.6rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--grey);
+        text-decoration: none;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover,
+      .nav-links a.act {
+        color: var(--gold2);
+      }
+      .nav-tag {
+        font-family: "DM Mono", monospace;
+        font-size: 0.58rem;
+        letter-spacing: 0.12em;
+        color: var(--gold2);
+        border: 1px solid var(--gold-line);
+        background: var(--gold-dim);
+        padding: 0.3rem 0.85rem;
+        display: flex;
+        align-items: center;
+        gap: 0.45rem;
+      }
+      .tag-dot {
+        width: 5px;
+        height: 5px;
+        background: var(--gold2);
+        border-radius: 50%;
+        animation: blink 2.5s ease-in-out infinite;
+      }
+      @keyframes blink {
+        0%,
+        100% {
+          opacity: 1;
+        }
+        50% {
+          opacity: 0.2;
+        }
+      }
+
+      /* ── METRICS BAR ── */
+      .metrics-bar {
+        position: fixed;
+        top: 58px;
+        left: 0;
+        right: 0;
+        z-index: 99;
+        background: var(--navy);
+        padding: 0;
+        overflow: hidden;
+        height: 32px;
+        border-bottom: 1px solid rgba(184, 134, 11, 0.3);
+      }
+      .metrics-track {
+        display: flex;
+        animation: scrollLeft 22s linear infinite;
+        white-space: nowrap;
+        height: 100%;
+        align-items: center;
+      }
+      .metric-item {
+        font-family: "DM Mono", monospace;
+        font-size: 0.58rem;
+        letter-spacing: 0.14em;
+        color: rgba(255, 255, 255, 0.5);
+        padding: 0 2rem;
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .metric-item .mv {
+        color: var(--gold3);
+        font-weight: 500;
+      }
+      .metric-sep {
+        color: rgba(184, 134, 11, 0.4);
+        margin: 0 0.3rem;
+      }
+      @keyframes scrollLeft {
+        0% {
+          transform: translateX(0);
+        }
+        100% {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ── HERO ── */
+      .hero {
+        min-height: 100vh;
+        padding: 0 3rem;
+        padding-top: 8rem;
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 5rem;
+        align-items: center;
+        position: relative;
+      }
+
+      /* Subtle grid lines */
+      .hero::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: linear-gradient(var(--border) 1px, transparent 1px),
+          linear-gradient(90deg, var(--border) 1px, transparent 1px);
+        background-size: 60px 60px;
+        opacity: 0.25;
+        pointer-events: none;
+      }
+
+      .hero-eyebrow {
+        font-family: "DM Mono", monospace;
+        font-size: 0.6rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold2);
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: center;
+        gap: 0.8rem;
+        opacity: 0;
+        animation: rise 0.6s 0.2s ease forwards;
+      }
+      .hero-eyebrow::before {
+        content: "";
+        width: 24px;
+        height: 1px;
+        background: var(--gold2);
+      }
+
+      .hero-name {
+        font-family: "Libre Baskerville", serif;
+        font-size: clamp(3.8rem, 7vw, 6.5rem);
+        font-weight: 700;
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+        color: var(--navy);
+        margin-bottom: 0.4rem;
+        opacity: 0;
+        animation: rise 0.8s 0.35s ease forwards;
+      }
+      .hero-name em {
+        font-style: italic;
+        font-weight: 400;
+        color: var(--gold2);
+        display: block;
+      }
+
+      .hero-sub {
+        font-family: "DM Mono", monospace;
+        font-size: 0.65rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--grey);
+        margin-bottom: 2.5rem;
+        margin-top: 1.2rem;
+        opacity: 0;
+        animation: rise 0.6s 0.5s ease forwards;
+      }
+
+      .hero-desc {
+        font-size: 0.98rem;
+        color: var(--mid);
+        line-height: 1.85;
+        max-width: 500px;
+        margin-bottom: 2.8rem;
+        font-weight: 300;
+        opacity: 0;
+        animation: rise 0.7s 0.65s ease forwards;
+      }
+      .hero-desc strong {
+        color: var(--navy);
+        font-weight: 500;
+      }
+
+      .hero-btns {
+        display: flex;
+        gap: 0.8rem;
+        opacity: 0;
+        animation: rise 0.6s 0.8s ease forwards;
+      }
+      .btn {
+        font-family: "DM Mono", monospace;
+        font-size: 0.6rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        padding: 0.85rem 1.8rem;
+        text-decoration: none;
+        cursor: none;
+        transition: all 0.22s;
+        border: none;
+      }
+      .btn-fill {
+        background: var(--navy);
+        color: var(--ivory2);
+      }
+      .btn-fill:hover {
+        background: var(--navy2);
+      }
+      .btn-out {
+        background: transparent;
+        color: var(--grey);
+        border: 1px solid var(--border2);
+      }
+      .btn-out:hover {
+        border-color: var(--navy);
+        color: var(--navy);
+      }
+
+      /* ── PROFILE CARD ── */
+      .profile-card {
+        background: var(--white);
+        border: 1px solid var(--border);
+        box-shadow: 0 4px 40px rgba(13, 27, 42, 0.06);
+        position: relative;
+        opacity: 0;
+        animation: rise 0.8s 0.55s ease forwards;
+      }
+      .profile-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: linear-gradient(
+          90deg,
+          var(--gold),
+          var(--gold3),
+          transparent
+        );
+      }
+      .pc-top {
+        padding: 2rem;
+        border-bottom: 1px solid var(--border);
+      }
+      .pc-label {
+        font-family: "DM Mono", monospace;
+        font-size: 0.55rem;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--grey2);
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .pc-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+      .pc-avatar {
+        width: 68px;
+        height: 68px;
+        border-radius: 50%;
+        border: 2px solid var(--gold2);
+        overflow: hidden;
+        background: var(--gold-dim);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Libre Baskerville", serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--gold2);
+        margin-bottom: 1rem;
+      }
+      .pc-avatar img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .pc-name {
+        font-family: "Libre Baskerville", serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 0.15rem;
+      }
+      .pc-role {
+        font-family: "DM Mono", monospace;
+        font-size: 0.57rem;
+        letter-spacing: 0.1em;
+        color: var(--gold2);
+      }
+      .pc-rows {
+        padding: 0 2rem;
+      }
+      .pc-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 0.6rem 0;
+        border-bottom: 1px solid var(--border);
+        gap: 1rem;
+      }
+      .pc-row:last-child {
+        border-bottom: none;
+      }
+      .pk {
+        font-family: "DM Mono", monospace;
+        font-size: 0.54rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--grey2);
+        flex-shrink: 0;
+      }
+      .pv {
+        color: var(--mid);
+        font-size: 0.82rem;
+        text-align: right;
+      }
+      .pv.ok {
+        color: var(--gold2);
+        font-weight: 500;
+      }
+      .pc-links {
+        padding: 1.2rem 2rem 1.8rem;
+        display: flex;
+        gap: 0.4rem;
+      }
+      .pc-link {
+        flex: 1;
+        padding: 0.5rem;
+        text-align: center;
+        font-family: "DM Mono", monospace;
+        font-size: 0.54rem;
+        letter-spacing: 0.1em;
+        color: var(--grey);
+        text-decoration: none;
+        border: 1px solid var(--border);
+        transition: all 0.2s;
+      }
+      .pc-link:hover {
+        border-color: var(--gold2);
+        color: var(--gold2);
+        background: var(--gold-dim);
+      }
+
+      /* ── SECTION ── */
+      .section {
+        padding: 6.5rem 3rem;
+        border-top: 1px solid var(--border);
+        position: relative;
+      }
+      .section.alt {
+        background: var(--white);
+      }
+
+      .s-head {
+        display: grid;
+        grid-template-columns: 72px 1fr;
+        gap: 1.8rem;
+        align-items: baseline;
+        margin-bottom: 4rem;
+      }
+      .s-num {
+        font-family: "Libre Baskerville", serif;
+        font-size: 4.5rem;
+        font-weight: 400;
+        font-style: italic;
+        color: var(--ivory3);
+        line-height: 1;
+        user-select: none;
+      }
+      .s-titles h2 {
+        font-family: "Libre Baskerville", serif;
+        font-size: clamp(2rem, 3.8vw, 3.2rem);
+        font-weight: 700;
+        line-height: 1.05;
+        color: var(--navy);
+        letter-spacing: -0.02em;
+      }
+      .s-titles h2 em {
+        font-style: italic;
+        font-weight: 400;
+        color: var(--gold2);
+      }
+      .s-titles p {
+        font-family: "DM Mono", monospace;
+        font-size: 0.58rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--grey2);
+        margin-top: 0.4rem;
+      }
+
+      /* ── OWNERSHIP SECTION ── */
+      .own-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+        margin-bottom: 3rem;
+      }
+      .own-card {
+        background: var(--white);
+        padding: 2.2rem 2rem;
+        position: relative;
+        transition: background 0.2s;
+      }
+      .own-card:hover {
+        background: var(--ivory);
+      }
+      .own-card::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--gold2);
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 0.3s ease;
+      }
+      .own-card:hover::after {
+        transform: scaleX(1);
+      }
+      .own-n {
+        font-family: "Libre Baskerville", serif;
+        font-size: 3rem;
+        font-weight: 400;
+        font-style: italic;
+        color: var(--border2);
+        line-height: 1;
+        margin-bottom: 0.9rem;
+      }
+      .own-title {
+        font-family: "Outfit", sans-serif;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--navy);
+        margin-bottom: 0.6rem;
+        letter-spacing: 0.01em;
+      }
+      .own-text {
+        font-size: 0.85rem;
+        color: var(--grey);
+        line-height: 1.75;
+      }
+
+      .statement-bar {
+        background: var(--navy);
+        padding: 2.2rem 3rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+      }
+      .sb-quote {
+        font-family: "Libre Baskerville", serif;
+        font-size: clamp(1rem, 2vw, 1.3rem);
+        font-style: italic;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.85);
+        line-height: 1.5;
+        flex: 1;
+      }
+      .sb-quote strong {
+        color: var(--gold3);
+        font-style: normal;
+      }
+      .sb-tag {
+        font-family: "DM Mono", monospace;
+        font-size: 0.55rem;
+        letter-spacing: 0.16em;
+        color: rgba(184, 134, 11, 0.7);
+        text-transform: uppercase;
+        white-space: nowrap;
+      }
+
+      /* ── EXPERIENCE ── */
+      .exp-item {
+        display: grid;
+        grid-template-columns: 210px 1fr;
+        gap: 3.5rem;
+        padding: 2.8rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+      .exp-item:first-of-type {
+        border-top: 1px solid var(--border);
+      }
+      .exp-item:hover .exp-co {
+        color: var(--gold2);
+      }
+      .exp-period {
+        font-family: "DM Mono", monospace;
+        font-size: 0.56rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--grey2);
+        margin-bottom: 0.45rem;
+      }
+      .exp-co {
+        font-family: "Libre Baskerville", serif;
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 0.2rem;
+        transition: color 0.2s;
+      }
+      .exp-loc {
+        font-family: "DM Mono", monospace;
+        font-size: 0.53rem;
+        letter-spacing: 0.1em;
+        color: var(--grey2);
+      }
+      .exp-role {
+        font-family: "DM Mono", monospace;
+        font-size: 0.6rem;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--gold2);
+        margin-bottom: 1.1rem;
+      }
+      .exp-buls {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+      .exp-buls li {
+        font-size: 0.88rem;
+        color: var(--mid);
+        padding-left: 1.2rem;
+        position: relative;
+        line-height: 1.7;
+      }
+      .exp-buls li::before {
+        content: "→";
+        position: absolute;
+        left: 0;
+        color: var(--gold2);
+        font-size: 0.68rem;
+        top: 0.25rem;
+        font-family: "DM Mono", monospace;
+      }
+      .exp-buls li strong {
+        color: var(--navy2);
+        font-weight: 500;
+      }
+      .exp-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        margin-top: 1rem;
+        background: var(--gold-dim);
+        border: 1px solid var(--gold-line);
+        padding: 0.35rem 0.85rem;
+        font-family: "DM Mono", monospace;
+        font-size: 0.56rem;
+        letter-spacing: 0.1em;
+        color: var(--gold2);
+      }
+
+      /* ── SKILLS ── */
+      .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+      }
+      .sk {
+        background: var(--ivory);
+        padding: 1.8rem;
+        transition: background 0.2s;
+      }
+      .sk:hover {
+        background: var(--white);
+      }
+      .sk-label {
+        font-family: "DM Mono", monospace;
+        font-size: 0.56rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: var(--gold2);
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .sk-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--border);
+      }
+      .sk-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.3rem;
+      }
+      .sk-tag {
+        font-family: "DM Mono", monospace;
+        font-size: 0.57rem;
+        padding: 0.22rem 0.55rem;
+        background: var(--ivory2);
+        border: 1px solid var(--border2);
+        color: var(--mid);
+        letter-spacing: 0.04em;
+        transition: all 0.2s;
+      }
+      .sk-tag:hover,
+      .sk-tag.lit {
+        background: var(--gold-dim);
+        border-color: var(--gold-line);
+        color: var(--gold2);
+      }
+
+      /* ── FA ALIGNMENT ── */
+      .fa-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+      }
+      .fa-card {
+        background: var(--ivory);
+        padding: 2.2rem 2rem;
+        transition: background 0.2s;
+      }
+      .fa-card:hover {
+        background: var(--white);
+      }
+      .fa-icon {
+        font-family: "Libre Baskerville", serif;
+        font-size: 2.5rem;
+        font-weight: 400;
+        font-style: italic;
+        color: var(--gold2);
+        line-height: 1;
+        margin-bottom: 0.8rem;
+      }
+      .fa-title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: var(--navy);
+        margin-bottom: 0.6rem;
+      }
+      .fa-text {
+        font-size: 0.86rem;
+        color: var(--grey);
+        line-height: 1.75;
+      }
+
+      /* ── CONTACT ── */
+      .contact-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 5rem;
+        align-items: start;
+      }
+      .c-hl {
+        font-family: "Libre Baskerville", serif;
+        font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+        font-weight: 700;
+        line-height: 1.15;
+        color: var(--navy);
+        margin-bottom: 1rem;
+      }
+      .c-hl em {
+        font-style: italic;
+        font-weight: 400;
+        color: var(--gold2);
+      }
+      .c-sub {
+        font-size: 0.88rem;
+        color: var(--grey);
+        line-height: 1.8;
+        margin-bottom: 2rem;
+      }
+      .c-rows {
+        display: flex;
+        flex-direction: column;
+        gap: 1px;
+        background: var(--border);
+        border: 1px solid var(--border);
+      }
+      .c-row {
+        background: var(--white);
+        padding: 1rem 1.4rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        text-decoration: none;
+        transition: background 0.2s;
+      }
+      .c-row:hover {
+        background: var(--ivory);
+      }
+      .c-row:hover .ck {
+        color: var(--gold2);
+      }
+      .ck {
+        font-family: "DM Mono", monospace;
+        font-size: 0.54rem;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--grey2);
+        transition: color 0.2s;
+      }
+      .cv {
+        font-size: 0.83rem;
+        color: var(--mid);
+      }
+      .ca {
+        color: var(--grey2);
+        font-size: 0.78rem;
+        transition: transform 0.2s, color 0.2s;
+      }
+      .c-row:hover .ca {
+        transform: translate(3px, -3px);
+        color: var(--gold2);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        border-top: 1px solid var(--border);
+        padding: 1.8rem 3rem;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--ivory2);
+      }
+      .fl {
+        font-family: "Libre Baskerville", serif;
+        font-size: 0.88rem;
+        font-style: italic;
+        color: var(--grey);
+      }
+      .fl em {
+        color: var(--gold2);
+        font-style: italic;
+      }
+      .fr {
+        font-family: "DM Mono", monospace;
+        font-size: 0.55rem;
+        letter-spacing: 0.1em;
+        color: var(--grey2);
+      }
+
+      /* ── REVEAL ── */
+      .reveal {
+        transition: opacity 0.65s ease, transform 0.65s ease;
+      }
+      .reveal.hidden {
+        opacity: 0;
+        transform: translateY(22px);
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── COUNTER ── */
+      .counter {
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* ── RESPONSIVE ── */
+      @media (max-width: 960px) {
+        nav {
+          padding: 1rem 1.5rem;
+        }
+        .nav-links {
+          display: none;
+        }
+        .hero {
+          grid-template-columns: 1fr;
+          padding: 8rem 1.5rem 3rem;
+          gap: 3rem;
+        }
+        .section {
+          padding: 4rem 1.5rem;
+        }
+        .own-grid {
+          grid-template-columns: 1fr;
+        }
+        .statement-bar {
+          flex-direction: column;
+          padding: 2rem 1.5rem;
+        }
+        .exp-item {
+          grid-template-columns: 1fr;
+          gap: 0.8rem;
+        }
+        .skills-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .fa-grid {
+          grid-template-columns: 1fr;
+        }
+        .contact-layout {
+          grid-template-columns: 1fr;
+          gap: 2.5rem;
+        }
+        footer {
+          flex-direction: column;
+          gap: 0.5rem;
+          text-align: center;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="cur" id="cur"></div>
+    <div class="cur-ring" id="curRing"></div>
+
+    <!-- NAV -->
+    <nav>
+      <a href="#" class="nav-logo">Rezwan <em>Qaderi</em></a>
+      <ul class="nav-links">
+        <li><a href="#ownership">Ownership</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#alignment">FA Fit</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="nav-tag">
+        <div class="tag-dot"></div>
+        Applying to FA Solutions
+      </div>
+    </nav>
+
+    <!-- METRICS BAR -->
+    <div class="metrics-bar">
+      <div class="metrics-track">
+        <span class="metric-item"
+          ><span class="mv">5+</span> Years Frontend<span class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">React</span> & TypeScript<span class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">B2B SaaS</span> Production<span class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">Client-Facing</span> Delivery<span
+            class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">WCAG 2.1 AA</span> Accessibility<span
+            class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">Azure</span> Cloud<span class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">Node.js</span> API Extension<span class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">AI-Assisted</span> Development<span
+            class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">Helsinki</span> Based<span class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">Continuous A</span> Permit<span class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">5+</span> Years Frontend<span class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">React</span> & TypeScript<span class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">B2B SaaS</span> Production<span class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">Client-Facing</span> Delivery<span
+            class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">WCAG 2.1 AA</span> Accessibility<span
+            class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">Azure</span> Cloud<span class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">Node.js</span> API Extension<span class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">AI-Assisted</span> Development<span
+            class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">Helsinki</span> Based<span class="metric-sep"
+            >·</span
+          ></span
+        >
+        <span class="metric-item"
+          ><span class="mv">Continuous A</span> Permit<span class="metric-sep"
+            >·</span
+          ></span
+        >
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div>
+        <p class="hero-eyebrow">
+          Senior Frontend Developer · Helsinki, Finland
+        </p>
+        <h1 class="hero-name">
+          Rezwan
+          <em>Qaderi</em>
+        </h1>
+        <p class="hero-sub">// React · TypeScript · Client Portal · B2B SaaS</p>
+        <p class="hero-desc">
+          I build <strong>client-facing financial interfaces</strong> that
+          people depend on daily. Five years of production React and TypeScript
+          in data-heavy B2B SaaS environments. I own features end-to-end, work
+          directly with customers, and extend into backend services when the
+          product needs it. <strong>No ticket-taking. Full ownership.</strong>
+        </p>
+        <div class="hero-btns">
+          <a href="mailto:ahmadrezwanqaderi@gmail.com" class="btn btn-fill"
+            >Get in touch</a
+          >
+          <a
+            href="https://github.com/Rezwan00"
+            target="_blank"
+            class="btn btn-out"
+            >GitHub</a
+          >
+          <a
+            href="https://linkedin.com/in/ahmad-rezwan-qaderi-356487189"
+            target="_blank"
+            class="btn btn-out"
+            >LinkedIn</a
+          >
+        </div>
+      </div>
+
+      <div class="profile-card">
+        <div class="pc-top">
+          <div class="pc-label">Candidate Profile</div>
+          <div class="pc-avatar">
+            <img src="aboutt-pic.png" alt="Rezwan Qaderi" />
+          </div>
+          <div class="pc-name">Rezwan Qaderi</div>
+          <div class="pc-role">// Senior Frontend Developer</div>
+        </div>
+        <div class="pc-rows">
+          <div class="pc-row">
+            <span class="pk">Core Stack</span
+            ><span class="pv">React · TypeScript · Node.js</span>
+          </div>
+          <div class="pc-row">
+            <span class="pk">Experience</span
+            ><span class="pv">5+ Years Production</span>
+          </div>
+          <div class="pc-row">
+            <span class="pk">Domain</span
+            ><span class="pv">B2B SaaS · Client Portals</span>
+          </div>
+          <div class="pc-row">
+            <span class="pk">Education</span
+            ><span class="pv">MSc Computer Science</span>
+          </div>
+          <div class="pc-row">
+            <span class="pk">Location</span
+            ><span class="pv">Helsinki, Finland</span>
+          </div>
+          <div class="pc-row">
+            <span class="pk">Permit</span
+            ><span class="pv ok">Continuous A — No Sponsorship ✓</span>
+          </div>
+          <div class="pc-row">
+            <span class="pk">Available</span
+            ><span class="pv ok">Immediately ✓</span>
+          </div>
+        </div>
+        <div class="pc-links">
+          <a href="https://github.com/Rezwan00" target="_blank" class="pc-link"
+            >GitHub</a
+          >
+          <a
+            href="https://linkedin.com/in/ahmad-rezwan-qaderi-356487189"
+            target="_blank"
+            class="pc-link"
+            >LinkedIn</a
+          >
+          <a
+            href="https://rezwan00.github.io/Portfolio-Rezwan/"
+            target="_blank"
+            class="pc-link"
+            >Portfolio</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- OWNERSHIP PHILOSOPHY -->
+    <section class="section alt" id="ownership">
+      <div class="s-head reveal">
+        <div class="s-num">01</div>
+        <div class="s-titles">
+          <h2>What <em>ownership</em> looks like</h2>
+          <p>Three principles I hold in every role — not just this one.</p>
+        </div>
+      </div>
+
+      <div class="own-grid">
+        <div class="own-card reveal">
+          <div class="own-n">I</div>
+          <div class="own-title">I never stop at the component boundary</div>
+          <div class="own-text">
+            When a feature needs a backend change, I make it. When a caching
+            strategy is wrong, I fix it. When the API contract drifts, I catch
+            it. The boundary of my responsibility is the working feature — not
+            the edge of the frontend code.
+          </div>
+        </div>
+        <div class="own-card reveal">
+          <div class="own-n">II</div>
+          <div class="own-title">Clients are part of the design process</div>
+          <div class="own-text">
+            I have sat in requirement discussions and specification sessions
+            throughout my career. I know how to translate business needs into
+            technical decisions, how to push back when a requirement doesn't
+            make sense, and how to explain technical constraints to people who
+            don't write code.
+          </div>
+        </div>
+        <div class="own-card reveal">
+          <div class="own-n">III</div>
+          <div class="own-title">
+            Performance and accessibility are not optional
+          </div>
+          <div class="own-text">
+            A financial client portal that is slow, inaccessible, or unreliable
+            is a failed product — regardless of how clean the code is. I enforce
+            WCAG 2.1 AA compliance, Core Web Vitals optimisation, and production
+            stability as standard practice, not deliverables to tick off at the
+            end.
+          </div>
+        </div>
+      </div>
+
+      <div class="statement-bar reveal">
+        <p class="sb-quote">
+          "The FA Solutions client portal is already in production and entering
+          a new phase of development. That is exactly the kind of challenge I
+          want — <strong>not building from scratch</strong>, but taking
+          something real, understanding it deeply, and making it genuinely
+          better for the people who depend on it every day."
+        </p>
+        <span class="sb-tag">Why FA Solutions</span>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section class="section" id="experience">
+      <div class="s-head reveal">
+        <div class="s-num">02</div>
+        <div class="s-titles">
+          <h2>Experience</h2>
+          <p>
+            Production delivery across three countries. End-to-end ownership
+            throughout.
+          </p>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div>
+          <div class="exp-period">Sep 2024 — Feb 2026</div>
+          <div class="exp-co">Lightning Chart</div>
+          <div class="exp-loc">Kuopio · Remote</div>
+        </div>
+        <div>
+          <div class="exp-role">
+            Senior Frontend Developer — React · TypeScript · Node.js
+          </div>
+          <ul class="exp-buls">
+            <li>
+              Built and owned production B2B SaaS features end-to-end on a
+              data-heavy visualisation platform — architecture, state
+              management, CI/CD deployment, monitoring, post-release stability.
+              Real paying clients, real uptime requirements throughout.
+            </li>
+            <li>
+              <strong>Client-facing delivery:</strong> Collaborated directly
+              with product managers and clients in Agile sprints — translating
+              complex requirements into specifications, contributing to planning
+              and refinement, communicating technical decisions clearly to
+              non-technical stakeholders.
+            </li>
+            <li>
+              <strong>React & TypeScript at scale:</strong> React Query and
+              Context API across multi-step B2B workflows — real-time data
+              flows, caching strategies, async state in data-heavy client-facing
+              dashboards directly comparable to online banking or investment
+              portals.
+            </li>
+            <li>
+              <strong>Frontend-to-backend:</strong> Extended Node.js REST API
+              endpoints independently — full ownership from data layer to pixel,
+              never blocked waiting on external teams.
+            </li>
+            <li>
+              Championed WCAG 2.1 AA accessibility and Core Web Vitals across
+              the full component library. Conducted code reviews and mentored
+              backend engineers on React patterns and TypeScript standards.
+            </li>
+            <li>
+              <strong>AI-assisted development daily:</strong> Claude Code,
+              GitHub Copilot, and Cursor for code generation, refactoring, test
+              scaffolding, and critical review — experienced in evaluating AI
+              output correctly in production contexts.
+            </li>
+            <li>
+              WordPress customisation alongside product work — Elementor, Divi,
+              custom functions.php and template work, plugin development.
+            </li>
+          </ul>
+          <div class="exp-pill">
+            Directly relevant: data-heavy B2B SaaS · client portal ownership ·
+            React/TypeScript at production scale
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div>
+          <div class="exp-period">2021 — 2023</div>
+          <div class="exp-co">Philandure Sdn Bhd</div>
+          <div class="exp-loc">Malaysia</div>
+        </div>
+        <div>
+          <div class="exp-role">Frontend Developer — React · TypeScript</div>
+          <ul class="exp-buls">
+            <li>
+              Built and maintained a reusable React and TypeScript component
+              library across multiple B2B SaaS surfaces — production code,
+              cross-team maintenance, and direct backend API integration
+              end-to-end.
+            </li>
+            <li>
+              Applied semantic HTML and ARIA patterns systematically — improving
+              accessibility compliance and search visibility across the full
+              product.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item reveal">
+        <div>
+          <div class="exp-period">2019 — 2021</div>
+          <div class="exp-co">Xorbix Technologies</div>
+          <div class="exp-loc">USA · Remote</div>
+        </div>
+        <div>
+          <div class="exp-role">
+            Web Developer — WordPress · PHP · JavaScript
+          </div>
+          <ul class="exp-buls">
+            <li>
+              Delivered production websites for US-based clients end-to-end —
+              WordPress, PHP, and JavaScript — full ownership from brief through
+              to live deployment and production support.
+            </li>
+            <li>
+              SEO and performance optimisations, custom themes and plugins,
+              third-party API integrations — maintaining usability,
+              accessibility, and security across all projects.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section class="section alt" id="skills">
+      <div class="s-head reveal">
+        <div class="s-num">03</div>
+        <div class="s-titles">
+          <h2>Technical <em>skills</em></h2>
+          <p>
+            Production depth across the full frontend stack — and beyond when
+            needed.
+          </p>
+        </div>
+      </div>
+      <div class="skills-grid reveal">
+        <div class="sk">
+          <div class="sk-label">Frontend Core</div>
+          <div class="sk-tags">
+            <span class="sk-tag lit">React</span>
+            <span class="sk-tag lit">TypeScript</span>
+            <span class="sk-tag lit">Next.js</span>
+            <span class="sk-tag">JavaScript ES2022+</span>
+            <span class="sk-tag">HTML5 · CSS3</span>
+            <span class="sk-tag">SSR · SSG</span>
+          </div>
+        </div>
+        <div class="sk">
+          <div class="sk-label">State Management</div>
+          <div class="sk-tags">
+            <span class="sk-tag lit">React Query</span>
+            <span class="sk-tag lit">Context API</span>
+            <span class="sk-tag">Redux</span>
+            <span class="sk-tag">Async data flows</span>
+            <span class="sk-tag">Real-time state</span>
+            <span class="sk-tag">Caching strategies</span>
+          </div>
+        </div>
+        <div class="sk">
+          <div class="sk-label">Backend</div>
+          <div class="sk-tags">
+            <span class="sk-tag lit">Node.js</span>
+            <span class="sk-tag lit">REST API design</span>
+            <span class="sk-tag">API extension</span>
+            <span class="sk-tag">Java fundamentals</span>
+            <span class="sk-tag">PHP</span>
+            <span class="sk-tag">MySQL</span>
+          </div>
+        </div>
+        <div class="sk">
+          <div class="sk-label">Cloud · DevOps</div>
+          <div class="sk-tags">
+            <span class="sk-tag lit">Azure (production)</span>
+            <span class="sk-tag lit">GitLab CI/CD</span>
+            <span class="sk-tag">AWS</span>
+            <span class="sk-tag">Azure SQL</span>
+            <span class="sk-tag">Feature flags</span>
+            <span class="sk-tag">Git</span>
+          </div>
+        </div>
+        <div class="sk">
+          <div class="sk-label">Testing · Quality</div>
+          <div class="sk-tags">
+            <span class="sk-tag lit">Vitest</span>
+            <span class="sk-tag lit">Cypress</span>
+            <span class="sk-tag lit">React Testing Library</span>
+            <span class="sk-tag">Jest · Playwright</span>
+            <span class="sk-tag">TDD</span>
+            <span class="sk-tag">WCAG 2.1 AA</span>
+          </div>
+        </div>
+        <div class="sk">
+          <div class="sk-label">AI · CMS · Tooling</div>
+          <div class="sk-tags">
+            <span class="sk-tag lit">Claude Code</span>
+            <span class="sk-tag lit">GitHub Copilot</span>
+            <span class="sk-tag">Cursor</span>
+            <span class="sk-tag">WordPress</span>
+            <span class="sk-tag">Figma</span>
+            <span class="sk-tag">Agile · Scrum</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FA ALIGNMENT -->
+    <section class="section" id="alignment">
+      <div class="s-head reveal">
+        <div class="s-num">04</div>
+        <div class="s-titles">
+          <h2>Why I fit <em>FA Solutions</em></h2>
+          <p>Four specific reasons — not generic claims.</p>
+        </div>
+      </div>
+      <div class="fa-grid">
+        <div class="fa-card reveal">
+          <div class="fa-icon">P</div>
+          <div class="fa-title">I have done this job before</div>
+          <div class="fa-text">
+            A data-heavy B2B client portal for financial professionals —
+            real-time portfolio data, complex state, demanding performance
+            requirements — is exactly what I built at Lightning Chart. The
+            domain is different; the engineering challenges are not. I know how
+            to own a product like this.
+          </div>
+        </div>
+        <div class="fa-card reveal">
+          <div class="fa-icon">C</div>
+          <div class="fa-title">Client-facing is not new to me</div>
+          <div class="fa-text">
+            FA Solutions specifically mentions requirement discussions and
+            customer meetings as part of this role. I have participated in these
+            throughout my career — turning ambiguous business requirements into
+            clear specifications, and representing technical decisions in front
+            of non-technical stakeholders.
+          </div>
+        </div>
+        <div class="fa-card reveal">
+          <div class="fa-icon">A</div>
+          <div class="fa-title">AI-assisted development is standard for me</div>
+          <div class="fa-text">
+            FA Solutions lists AI-assisted development tools as an asset. For me
+            they are daily practice — Claude Code, GitHub Copilot, and Cursor
+            for code generation, refactoring, and review. I also know where AI
+            tooling needs careful oversight, which matters as much as knowing
+            how to use it.
+          </div>
+        </div>
+        <div class="fa-card reveal">
+          <div class="fa-icon">L</div>
+          <div class="fa-title">Long-term product ownership is what I want</div>
+          <div class="fa-text">
+            FA Solutions offers something rare: genuine long-term ownership of a
+            single evolving product. Most engineering roles rotate you through
+            projects. I want to understand a product deeply, earn the trust of
+            the customers using it, and make it measurably better over time —
+            that is what this role offers.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section alt" id="contact">
+      <div class="s-head reveal">
+        <div class="s-num">05</div>
+        <div class="s-titles">
+          <h2>Let's talk</h2>
+          <p>Helsinki-based. Permanent role. Available immediately.</p>
+        </div>
+      </div>
+      <div class="contact-layout">
+        <div class="reveal">
+          <h3 class="c-hl">Ready to own your<br />client <em>portal</em>.</h3>
+          <p class="c-sub">
+            Based in Helsinki. Continuous A Permit — no sponsorship required,
+            full-time eligible immediately. MSc Computer Science, University of
+            Eastern Finland. English full professional proficiency. Finnish B2
+            conversational.
+          </p>
+          <a href="mailto:ahmadrezwanqaderi@gmail.com" class="btn btn-fill"
+            >Send an email →</a
+          >
+        </div>
+        <div class="c-rows reveal">
+          <a href="mailto:ahmadrezwanqaderi@gmail.com" class="c-row">
+            <span class="ck">Email</span
+            ><span class="cv">ahmadrezwanqaderi@gmail.com</span
+            ><span class="ca">↗</span>
+          </a>
+          <a href="tel:+358414822814" class="c-row">
+            <span class="ck">Phone</span><span class="cv">0414 822 814</span
+            ><span class="ca">↗</span>
+          </a>
+          <a href="https://github.com/Rezwan00" target="_blank" class="c-row">
+            <span class="ck">GitHub</span
+            ><span class="cv">github.com/Rezwan00</span
+            ><span class="ca">↗</span>
+          </a>
+          <a
+            href="https://linkedin.com/in/ahmad-rezwan-qaderi-356487189"
+            target="_blank"
+            class="c-row"
+          >
+            <span class="ck">LinkedIn</span
+            ><span class="cv">linkedin.com/in/ahmad-rezwan-qaderi</span
+            ><span class="ca">↗</span>
+          </a>
+          <a
+            href="https://rezwan00.github.io/Portfolio-Rezwan/"
+            target="_blank"
+            class="c-row"
+          >
+            <span class="ck">Portfolio</span
+            ><span class="cv">rezwan00.github.io/Portfolio-Rezwan</span
+            ><span class="ca">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div class="fl">Built for <em>FA Solutions</em> · March 2026</div>
+      <div class="fr">
+        Rezwan Qaderi · Helsinki, Finland · Continuous A Permit
+      </div>
+    </footer>
+
+    <script>
+      // ── CURSOR ──────────────────────────────────────────────────────────────────
+      const cur = document.getElementById("cur");
+      const ring = document.getElementById("curRing");
+      let mx = 0,
+        my = 0,
+        rx = 0,
+        ry = 0;
+      document.addEventListener("mousemove", (e) => {
+        mx = e.clientX;
+        my = e.clientY;
+        cur.style.transform = `translate(${mx - 4.5}px,${my - 4.5}px)`;
+      });
+      (function animRing() {
+        rx += (mx - rx - 17) * 0.1;
+        ry += (my - ry - 17) * 0.1;
+        ring.style.transform = `translate(${rx}px,${ry}px)`;
+        requestAnimationFrame(animRing);
+      })();
+      document.querySelectorAll("a,button").forEach((el) => {
+        el.addEventListener("mouseenter", () => {
+          ring.style.width = "52px";
+          ring.style.height = "52px";
+        });
+        el.addEventListener("mouseleave", () => {
+          ring.style.width = "34px";
+          ring.style.height = "34px";
+        });
+      });
+
+      // ── SCROLL REVEAL ────────────────────────────────────────────────────────────
+      const revEls = document.querySelectorAll(".reveal");
+      revEls.forEach((el) => el.classList.add("hidden"));
+      const obs = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+              setTimeout(() => {
+                e.target.classList.remove("hidden");
+                e.target.classList.add("visible");
+              }, i * 75);
+              obs.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.05, rootMargin: "0px 0px -20px 0px" }
+      );
+      revEls.forEach((el) => obs.observe(el));
+
+      // ── ACTIVE NAV ───────────────────────────────────────────────────────────────
+      const secs = document.querySelectorAll("section[id]");
+      const navAs = document.querySelectorAll(".nav-links a");
+      window.addEventListener("scroll", () => {
+        let c = "";
+        secs.forEach((s) => {
+          if (window.scrollY >= s.offsetTop - 150) c = s.id;
+        });
+        navAs.forEach((a) =>
+          a.classList.toggle("act", a.getAttribute("href") === `#${c}`)
+        );
+      });
+
+      // ── SKILL TAG CYCLE ──────────────────────────────────────────────────────────
+      const unlitTags = document.querySelectorAll(".sk-tag:not(.lit)");
+      let ti = 0;
+      setInterval(() => {
+        unlitTags.forEach((t) => t.classList.remove("lit"));
+        if (unlitTags[ti]) unlitTags[ti].classList.add("lit");
+        ti = (ti + 1) % unlitTags.length;
+      }, 1800);
+    </script>
+  </body>
+</html>
